@@ -1,0 +1,94 @@
+{
+  "ranAt": "2026-12-02T17:30:11.918Z",
+  "dryRun": true,
+  "prices": {
+    "SOL": 72.14,
+    "BTC": 59391
+  },
+  "decisions": [
+    {
+      "name": "SOL above $72 on 7 Dec?",
+      "marketId": 37041742494440,
+      "marketPda": "GfXhiT6RN6YhasPmapFGQhKbShT9AgyaJ4wjEU1dp2PD",
+      "url": "https://pm-amm-devnet.vercel.app/market/37041742494440",
+      "endTs": 1796659200,
+      "endUtc": "2026-12-07T16:00:00.000Z",
+      "createSig": "XvEL4qVzRSeUSvsoV8T2nmTajD7jwx1hznpV79JXTYBHjH23iYf3T9VBPG9ASbVfeNmECWLfrQ2FF6PZkK4n2tZ",
+      "solscan": "https://solscan.io/account/GfXhiT6RN6YhasPmapFGQhKbShT9AgyaJ4wjEU1dp2PD?cluster=devnet",
+      "decision": "not-yet-expired",
+      "secondsLeft": 426590,
+      "price": 72.14,
+      "wouldResolve": "YES"
+    },
+    {
+      "name": "BTC above $60,000 on 7 Dec?",
+      "marketId": 174562168732725,
+      "marketPda": "DkwSJ31og8dEheFzQhwNPKumgK77dJDAfWSvPBjP3NLE",
+      "url": "https://pm-amm-devnet.vercel.app/market/174562168732725",
+      "endTs": 1796659200,
+      "endUtc": "2026-12-07T16:00:00.000Z",
+      "createSig": "25EkR23w7xNHpi7hiyRL63gcDoKBi7LvUbtKgZ9isGsTqkx3DGUJT4TLDxxQW8XsNYjptACcDsWL9aoY5kPq6P3m",
+      "solscan": "https://solscan.io/account/DkwSJ31og8dEheFzQhwNPKumgK77dJDAfWSvPBjP3NLE?cluster=devnet",
+      "decision": "not-yet-expired",
+      "secondsLeft": 426590,
+      "price": 59391,
+      "wouldResolve": "NO"
+    },
+    {
+      "name": "SOL above $75 on 8 Dec?",
+      "marketId": 42396038319710,
+      "marketPda": "FZ6xq82MpNRekJg5b1MiZWjs3SosjV43wws3fLPuiPmV",
+      "url": "https://pm-amm-devnet.vercel.app/market/42396038319710",
+      "endTs": 1796745600,
+      "endUtc": "2026-12-08T16:00:00.000Z",
+      "createSig": "4wr1jUq3Z6aPFPSuK5heTgJ16tuF7LPb6HUTa6dSaJ2wtdvxcbf2BQuvwb6R7BZ4PcmSygqNddz6a1AEaPce7Ngc",
+      "solscan": "https://solscan.io/account/FZ6xq82MpNRekJg5b1MiZWjs3SosjV43wws3fLPuiPmV?cluster=devnet",
+      "decision": "not-yet-expired",
+      "secondsLeft": 512990,
+      "price": 72.14,
+      "wouldResolve": "NO"
+    },
+    {
+      "name": "BTC above $58,000 on 8 Dec?",
+      "marketId": 196518480613074,
+      "marketPda": "FNV4rHGh29QAMLXpNSqJoa59v9Pyxmj1SRBeCRMVqFP",
+      "url": "https://pm-amm-devnet.vercel.app/market/196518480613074",
+      "endTs": 1796745600,
+      "endUtc": "2026-12-08T16:00:00.000Z",
+      "createSig": "38JSvCp7Y3H9SHiyPrCkybkNFRXnPUB751B9kvNNKcD7j8NGjsqrh5fijADJGSqgqASBiyFWQ9dwJuPeBTCsCjyx",
+      "solscan": "https://solscan.io/account/FNV4rHGh29QAMLXpNSqJoa59v9Pyxmj1SRBeCRMVqFP?cluster=devnet",
+      "decision": "not-yet-expired",
+      "secondsLeft": 512990,
+      "price": 59391,
+      "wouldResolve": "YES"
+    },
+    {
+      "name": "SOL above $80 on 8 Dec?",
+      "marketId": 82591457968194,
+      "marketPda": "GVfPpcSL6YLf1yXD6D1fi8uVvudWW4pGewTyropoohLM",
+      "url": "https://pm-amm-devnet.vercel.app/market/82591457968194",
+      "endTs": 1796745600,
+      "endUtc": "2026-12-08T16:00:00.000Z",
+      "createSig": "3CDyxMpdfbrnK1RQnCuBqFHKY8SBjJoXQ2E6YAQ7sBdMgufDADogRvDfg2TLJhnS6DXH522c4KF2SMdyhTkfbjPL",
+      "solscan": "https://solscan.io/account/GVfPpcSL6YLf1yXD6D1fi8uVvudWW4pGewTyropoohLM?cluster=devnet",
+      "decision": "not-yet-expired",
+      "secondsLeft": 512990,
+      "price": 72.14,
+      "wouldResolve": "NO"
+    },
+    {
+      "name": "BTC above $62,000 on 8 Dec?",
+      "marketId": 236483517879580,
+      "marketPda": "J4nJ66vwLBhvTYdiPhF3V5Tijm4XTCBoZBXcJvqB6PhV",
+      "url": "https://pm-amm-devnet.vercel.app/market/236483517879580",
+      "endTs": 1796745600,
+      "endUtc": "2026-12-08T16:00:00.000Z",
+      "createSig": "3q9zt2q1KauqKzY1ij4qirumSeGDUBTiDap7y3j2ogk8uvUQZf3RauC3GhP7F147F6iPAWbra4BN5QwcRGL3qFHo",
+      "solscan": "https://solscan.io/account/J4nJ66vwLBhvTYdiPhF3V5Tijm4XTCBoZBXcJvqB6PhV?cluster=devnet",
+      "decision": "not-yet-expired",
+      "secondsLeft": 512990,
+      "price": 59391,
+      "wouldResolve": "NO"
+    }
+  ]
+}

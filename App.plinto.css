@@ -1,0 +1,427 @@
+/* Predictly — light editorial theme, Plinto + Roster direction.
+ *
+ * PURE CSS RESTYLE — zero changes to App.tsx / MarketDetail.tsx.
+ * Same selectors as App.css (the dark theme), so this file is a drop-in
+ * replacement: copy it over app/src/App.css and rebuild.
+ * Layout-critical rules from the Day-3 mobile fix are preserved verbatim
+ * (the minmax(0, 1fr) grid tracks that stop 375px overflow).
+ *
+ * Design: Plinto (light, airy, big type, numbered plain-language steps)
+ * + Roster (plain language, concrete numbers, clean readable tables,
+ * confident editorial structure). Warm paper background, ink text, one
+ * deep-green accent, emerald YES / red NO, soft shadows, generous space.
+ */
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-2: #f4f2ee;
+  --surface-3: #efede8;
+  --border: #e8e5df;
+  --border-strong: #d9d4cc;
+  --text: #16161a;
+  --muted: #6b6f76;
+  --muted-2: #8a8f98;
+  --accent: #0c6b43;
+  --accent-2: #067647;
+  --accent-deep: #05603a;
+  --accent-soft: #e6f4ec;
+  --ink: #16161a;
+  --yes: #067647;
+  --yes-deep: #05603a;
+  --yes-bg: #e6f4ec;
+  --yes-border: #bfe3cd;
+  --no: #d92d20;
+  --no-deep: #b42318;
+  --no-bg: #fef0ef;
+  --no-border: #f5c6c0;
+  --warn: #b54708;
+  --warn-bg: #fffaeb;
+  --warn-border: #fde6a8;
+  --ok: #067647;
+  --err: #d92d20;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow-card: 0 1px 2px rgba(16, 16, 26, 0.05), 0 8px 24px rgba(16, 16, 26, 0.05);
+  --shadow-lift: 0 2px 4px rgba(16, 16, 26, 0.06), 0 16px 36px rgba(16, 16, 26, 0.10);
+  --font-display: "Inter", -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+::selection { background: rgba(12, 107, 67, 0.22); color: var(--text); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; }
+.error { color: var(--err); }
+.warn { color: var(--warn); }
+.ok { color: var(--ok); }
+.yes { color: var(--yes); }
+.no { color: var(--no); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.app { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }
+
+/* ---------- Hero ---------- */
+.hero { text-align: left; margin-bottom: 32px; max-width: 640px; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7vw, 60px);
+  line-height: 1.04;
+  margin: 6px 0 12px;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: var(--text);
+}
+.tagline { font-size: 20px; color: var(--muted); margin: 0 0 18px; letter-spacing: -0.01em; line-height: 1.5; }
+.devnet-banner {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+h2 { font-family: var(--font-display); font-size: 22px; margin: 0 0 10px; letter-spacing: -0.02em; }
+
+/* ---------- Wallet bar ---------- */
+.wallet-bar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.wallet-bar > div:first-child { font-size: 15px; }
+.wallet-bar > div:first-child strong { font-family: var(--font-display); letter-spacing: -0.01em; }
+.wallet-balances { display: flex; gap: 10px; margin-left: auto; }
+.wallet-balances span {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.wallet-balances strong { display: block; font-size: 18px; line-height: 1.25; color: var(--text); font-family: var(--font-display); letter-spacing: -0.01em; }
+.wallet-actions { display: flex; gap: 8px; }
+.wallet-bar .warn,
+.wallet-bar .error {
+  flex-basis: 100%;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.wallet-bar .error { background: var(--no-bg); border-color: var(--no-border); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 9px 16px;
+  font: 550 15px/1.3 var(--font-body);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 650;
+  box-shadow: 0 6px 16px rgba(16, 16, 26, 0.18);
+}
+.btn.primary:hover:not(:disabled) { background: #000; border-color: #000; }
+.btn.small { padding: 7px 13px; font-size: 13px; }
+.btn.ghost { background: transparent; }
+.btn.big { width: 100%; padding: 14px; font-size: 16px; margin-top: 14px; border-radius: 12px; }
+.back {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: 600 15px/1.3 var(--font-body);
+  padding: 0 0 14px;
+}
+.back:hover { color: var(--accent-deep); }
+
+/* ---------- How it works ---------- */
+.how h2 { margin-bottom: 16px; }
+/* minmax(0, 1fr): an implicit `auto` grid column sizes to the widest item's
+   max-content and overflows narrow screens. The explicit 1fr track clamps it. */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; counter-reset: step; }
+@media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr 1fr; } }
+.steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px 16px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #cfccc4;
+}
+.steps li:hover { border-color: var(--border-strong); }
+.steps li strong { font-family: var(--font-display); font-size: 16px; letter-spacing: -0.01em; }
+.steps span { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+/* ---------- Tabs + market list ---------- */
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+.tabs button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: 600 14px/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.tabs button:hover { color: var(--text); }
+.tabs button.active { background: var(--ink); color: #fff; box-shadow: 0 4px 12px rgba(16, 16, 26, 0.2); }
+.market-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.market-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 18px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.market-row:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.market-name { font-family: var(--font-display); font-weight: 650; font-size: 17px; letter-spacing: -0.015em; grid-column: 1; min-width: 0; overflow-wrap: break-word; line-height: 1.4; }
+.market-price { grid-column: 2; grid-row: 1; text-align: right; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.market-price .yes {
+  background: var(--yes-bg);
+  border: 1px solid var(--yes-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--yes);
+}
+.badge {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.badge.done { background: var(--yes-bg); color: var(--yes); border: 1px solid var(--yes-border); text-transform: none; letter-spacing: 0; }
+
+/* ---------- Price bar ---------- */
+.pricebar {
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: #f6d9d5;
+  margin: 16px 0 10px;
+  box-shadow: inset 0 1px 3px rgba(16, 16, 26, 0.08);
+}
+.pricebar.mini { width: 150px; height: 7px; margin: 0; box-shadow: none; background: #eceae5; }
+.pricebar-yes { background: linear-gradient(90deg, var(--yes-deep), #10b981); height: 100%; transition: width 0.4s ease; }
+.pricebar-no { background: linear-gradient(90deg, #f04438, var(--no-deep)); height: 100%; flex: 1; transition: width 0.4s ease; }
+.pricebar.mini .pricebar-yes { box-shadow: none; }
+.pricebar.mini .pricebar-no { background: #e5e2db; }
+.price-row { display: flex; justify-content: space-between; font-size: 15px; align-items: baseline; }
+.price-row .yes strong, .price-row .no strong { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.02em; }
+.price-row .yes { display: flex; gap: 8px; align-items: baseline; }
+.price-row .no { display: flex; gap: 8px; align-items: baseline; }
+
+/* ---------- Detail ---------- */
+.detail h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; }
+.resolve-rule {
+  background: #eef7f1;
+  border: 1px solid var(--yes-border);
+  border-radius: 14px;
+  padding: 13px 15px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+  color: #134e35;
+}
+.positions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+.positions span {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  color: var(--muted);
+}
+.positions strong { display: block; font-family: var(--font-display); font-size: 18px; color: var(--text); margin-top: 2px; letter-spacing: -0.01em; }
+.claim-box {
+  background: #eef7f1;
+  border: 1px solid var(--yes-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+}
+.claim-box p { margin: 0; }
+.trade { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 18px; }
+.seg {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.seg button {
+  flex: 1;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 11px 8px;
+  font: 600 15px/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.seg button:hover { color: var(--text); }
+.seg button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.seg button.yes-bg.active { background: var(--yes); border-color: var(--yes); color: #fff; }
+.seg button.no-bg.active { background: var(--no); border-color: var(--no); color: #fff; }
+.amount-label { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 4px; font-weight: 550; }
+.amount-label input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 600 20px/1.2 var(--font-body);
+  padding: 13px 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.amount-label input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(12, 107, 67, 0.18);
+}
+.quote { margin: 16px 0 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 16px; }
+.quote div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 14.5px; }
+.quote div + div { border-top: 1px solid var(--border); }
+.quote dt { color: var(--muted); }
+.quote dd { margin: 0; font-weight: 650; font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* Inline status messages (trade result / errors) as soft tinted boxes. */
+p.ok, p.error { border-radius: var(--radius-sm); padding: 11px 14px; font-size: 14.5px; line-height: 1.5; }
+p.ok { background: var(--yes-bg); border: 1px solid var(--yes-border); }
+p.error { background: var(--no-bg); border: 1px solid var(--no-border); }
+
+footer { margin-top: 36px; text-align: center; line-height: 1.8; }
+footer p { margin: 4px 0; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .app { padding: 28px 16px 72px; }
+  .hero { margin-bottom: 24px; }
+  .hero h1 { font-size: 40px; }
+  .tagline { font-size: 17px; }
+  .card { padding: 18px; border-radius: 14px; }
+  .wallet-bar { flex-direction: column; align-items: stretch; }
+  .wallet-balances { margin-left: 0; width: 100%; }
+  .wallet-balances span { flex: 1; text-align: center; }
+  .wallet-actions { width: 100%; }
+  .wallet-actions .btn { flex: 1; }
+  .market-row { padding: 16px; }
+  .pricebar.mini { width: 118px; }
+  .detail h2 { font-size: 23px; }
+  .seg button { font-size: 14px; padding: 10px 4px; }
+  .claim-box { flex-direction: column; align-items: stretch; }
+  .claim-box .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

@@ -1,0 +1,20 @@
+{
+  "wallet": "HKkPi9mFckX2CT2271oSVoVHA3kGQPwWnL2SAUQoW9UN",
+  "rpc": "https://api.devnet.solana.com",
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "createSig": "4FooHsbknowx8J7JVoHCnUVNB5gD89E9btST6Fs8aX1T32qGuuPa9hnUgnESCxr7KrG8QLeU7ZdaFRgv7YTNVAqt",
+  "marketId": 208584991953836,
+  "marketPda": "HcumA8PPcBvaHVkL9ZeULYExJFHkpwT3fRKaVa1bGjFC",
+  "marketUrl": "https://pm-amm-devnet.vercel.app/market/208584991953836",
+  "endTs": 1796225503,
+  "swapSig": "to6qTLsqrmnX7JUqh1Q7Cjf4HTzc18uWQGop1t9jrXnGZvuHQZw21vvCq36BNrpiNaG1unmRthJFVv8Cg3U3i4L",
+  "yesBought": "9.510989",
+  "resolveSig": "2TNzzGzTqo6sjegDKBNRwt2G55fAvDD6pt82kyhDW5xVWiBG1vbh285uWGuAa341buyuCRBP2qyf4eA9XSYyjTjm",
+  "claimSig": "45L756PSN35zmqniuBYKzRXs9f4jT2XhFnk4yKK2GjDh4ZRMxymFDQMPivhtGjjaQhVMfTiCz6TifbxKJdB2cU9c",
+  "usdcAfterClaim": 904.560989,
+  "solscanMarket": "https://solscan.io/account/HcumA8PPcBvaHVkL9ZeULYExJFHkpwT3fRKaVa1bGjFC?cluster=devnet",
+  "solscanCreateTx": "https://solscan.io/tx/4FooHsbknowx8J7JVoHCnUVNB5gD89E9btST6Fs8aX1T32qGuuPa9hnUgnESCxr7KrG8QLeU7ZdaFRgv7YTNVAqt?cluster=devnet",
+  "solscanSwapTx": "https://solscan.io/tx/to6qTLsqrmnX7JUqh1Q7Cjf4HTzc18uWQGop1t9jrXnGZvuHQZw21vvCq36BNrpiNaG1unmRthJFVv8Cg3U3i4L?cluster=devnet",
+  "solscanResolveTx": "https://solscan.io/tx/2TNzzGzTqo6sjegDKBNRwt2G55fAvDD6pt82kyhDW5xVWiBG1vbh285uWGuAa341buyuCRBP2qyf4eA9XSYyjTjm?cluster=devnet",
+  "solscanClaimTx": "https://solscan.io/tx/45L756PSN35zmqniuBYKzRXs9f4jT2XhFnk4yKK2GjDh4ZRMxymFDQMPivhtGjjaQhVMfTiCz6TifbxKJdB2cU9c?cluster=devnet"
+}
